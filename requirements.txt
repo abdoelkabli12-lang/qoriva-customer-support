@@ -1,0 +1,36 @@
+
+# Dataset and data manipulation
+datasets
+pandas
+numpy
+
+# NLP and Transformers
+transformers
+tokenizers
+sentencepiece
+accelerate
+
+# Fine-tuning
+peft
+trl
+bitsandbytes
+
+# Evaluation
+evaluate
+rouge-score
+bert-score
+scikit-learn
+
+# Visualization and experimentation
+matplotlib
+seaborn
+jupyter
+tqdm
+
+# Application and API
+streamlit
+fastapi
+uvicorn
+requests
+python-dotenv
+
