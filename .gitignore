@@ -44,7 +44,7 @@ htmlcov/
 .ruff_cache/
 
 # Machine learning artifacts
-models/
+/models/
 checkpoints/
 *.pt
 *.pth
