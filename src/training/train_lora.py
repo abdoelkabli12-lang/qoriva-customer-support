@@ -2,6 +2,8 @@ from src.data.save_dataset import load_processed_dataset
 from src.models.base_model import load_model
 from src.data.tokenization import load_tokenizer
 from peft import LoraConfig, get_peft_model
+from trl import SFTTrainer, SFTConfig
+from datasets import Dataset
 
 df = load_processed_dataset("data/processed/bitext_customer_support.parquet")
 model = load_model()
@@ -20,3 +22,7 @@ def attach_lora(model, config):
   attached = get_peft_model(model, config)
   attached.print_trainable_parameters()
   return attached
+
+def prepare_dataset(df):
+  return Dataset.from_pandas(df[["messages"]])
+
