@@ -1,0 +1,17 @@
+from src.data.save_dataset import load_processed_dataset
+from src.models.base_model import load_model
+from src.data.tokenization import load_tokenizer
+from peft import LoraConfig
+
+df = load_processed_dataset("data/processed/bitext_customer_support.parquet")
+model = load_model()
+tokenizer = load_tokenizer()
+
+def config_lora():
+  conf_lora = LoraConfig(
+    r=8, 
+    lora_alpha=16, 
+    lora_dropout=0.05,
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj"]
+  )
+  return conf_lora
