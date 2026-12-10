@@ -1,7 +1,7 @@
 from src.data.save_dataset import load_processed_dataset
 from src.models.base_model import load_model
 from src.data.tokenization import load_tokenizer
-from peft import LoraConfig
+from peft import LoraConfig, get_peft_model
 
 df = load_processed_dataset("data/processed/bitext_customer_support.parquet")
 model = load_model()
@@ -15,3 +15,12 @@ def config_lora():
     target_modules=["q_proj", "k_proj", "v_proj", "o_proj"]
   )
   return conf_lora
+
+def attach_lora(model, config):
+  attached = get_peft_model(model, config)
+  attached.print_trainable_parameters()
+  return attached
+
+if __name__ == "__main__":
+    config = config_lora()
+    model = attach_lora(model, config)
