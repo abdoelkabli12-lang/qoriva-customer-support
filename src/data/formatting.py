@@ -1,4 +1,4 @@
-def format_conversation(instruction, response, train=False) :
+def format_conversation(instruction, response=None, train=False) :
   if train:
     message = [{
     "role" : "system",
