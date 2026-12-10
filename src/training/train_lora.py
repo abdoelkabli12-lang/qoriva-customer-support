@@ -26,3 +26,22 @@ def attach_lora(model, config):
 def prepare_dataset(df):
   return Dataset.from_pandas(df[["messages"]])
 
+def configure_trainer(model, train_dataset, tokenizer):
+  trainer = SFTTrainer(
+    model=model,
+    args=SFTConfig (
+      max_length=2048,
+      num_train_epochs=10,
+      learning_rate=2e-5,
+      packing=True
+    ),
+    train_dataset=train_dataset,
+    processing_class=tokenizer
+  )
+  
+  return trainer
+if __name__ == "__main__":
+    config = config_lora()
+    model = attach_lora(model, config)
+    train_dataset = prepare_dataset(df)
+    trainer = configure_trainer(model, train_dataset, tokenizer)
