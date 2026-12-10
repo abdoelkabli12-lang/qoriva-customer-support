@@ -20,7 +20,3 @@ def attach_lora(model, config):
   attached = get_peft_model(model, config)
   attached.print_trainable_parameters()
   return attached
-
-if __name__ == "__main__":
-    config = config_lora()
-    model = attach_lora(model, config)
