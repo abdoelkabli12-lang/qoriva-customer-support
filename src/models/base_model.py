@@ -5,6 +5,8 @@ import torch
 
 def load_model():
   model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-1.5B-Instruct", device_map="auto", use_kernels=False, dtype=torch.float16)
+  print("Model device:", model.device)
+  print("GPU memory allocated:", torch.cuda.memory_allocated() / 1024**2, "MiB")
   return model
 
 
