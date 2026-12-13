@@ -6,7 +6,6 @@ from peft import LoraConfig, get_peft_model
 from trl import SFTTrainer, SFTConfig
 from datasets import Dataset
 
-df = load_processed_dataset("data/processed/bitext_customer_support.parquet")
 
 
 def config_lora():
@@ -54,6 +53,7 @@ if __name__ == "__main__":
     tokenizer = load_tokenizer()
     config = config_lora()
     model = attach_lora(model, config)
+    df = load_processed_dataset("data/processed/bitext_customer_support.parquet")
     train_df, val_df, test_df = split_data(df)
     train_dataset = prepare_dataset(train_df)
     val_dataset = prepare_dataset(val_df)
