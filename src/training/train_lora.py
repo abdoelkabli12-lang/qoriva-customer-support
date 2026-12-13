@@ -7,8 +7,7 @@ from trl import SFTTrainer, SFTConfig
 from datasets import Dataset
 
 df = load_processed_dataset("data/processed/bitext_customer_support.parquet")
-model = load_model()
-tokenizer = load_tokenizer()
+
 
 def config_lora():
   conf_lora = LoraConfig(
@@ -51,6 +50,8 @@ def configure_trainer(model, train_dataset, tokenizer, eval_dataset):
 
 
 if __name__ == "__main__":
+    model = load_model()
+    tokenizer = load_tokenizer()
     config = config_lora()
     model = attach_lora(model, config)
     train_df, val_df, test_df = split_data(df)
