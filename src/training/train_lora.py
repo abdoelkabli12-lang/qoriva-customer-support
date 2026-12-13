@@ -1,6 +1,7 @@
 from src.data.save_dataset import load_processed_dataset
 from src.models.base_model import load_model
 from src.data.tokenization import load_tokenizer
+from src.data.split_data import split_data
 from peft import LoraConfig, get_peft_model
 from trl import SFTTrainer, SFTConfig
 from datasets import Dataset
@@ -26,22 +27,34 @@ def attach_lora(model, config):
 def prepare_dataset(df):
   return Dataset.from_pandas(df[["messages"]])
 
-def configure_trainer(model, train_dataset, tokenizer):
+def configure_trainer(model, train_dataset, tokenizer, eval_dataset):
   trainer = SFTTrainer(
     model=model,
     args=SFTConfig (
       max_length=2048,
+      per_device_train_batch_size=1,
+      gradient_accumulation_steps=4,
       num_train_epochs=10,
       learning_rate=2e-5,
-      packing=True
+      packing=True,
+      fp16=True,
+      output_dir="outputs/lora",
+      logging_steps=10,
+      eval_strategy="epoch"
     ),
     train_dataset=train_dataset,
-    processing_class=tokenizer
+    processing_class=tokenizer,
+    eval_dataset=eval_dataset
   )
   
   return trainer
+
+
 if __name__ == "__main__":
     config = config_lora()
     model = attach_lora(model, config)
-    train_dataset = prepare_dataset(df)
-    trainer = configure_trainer(model, train_dataset, tokenizer)
+    train_df, val_df, test_df = split_data(df)
+    train_dataset = prepare_dataset(train_df)
+    val_dataset = prepare_dataset(val_df)
+    trainer = configure_trainer(model, train_dataset, tokenizer, val_dataset)
+    trainer.train()
