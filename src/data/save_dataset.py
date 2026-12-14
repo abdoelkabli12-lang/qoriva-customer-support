@@ -3,7 +3,7 @@ import pandas as pd
 
 def save_processed_dataset(df, path):
   pth = Path(path)
-  pth.mkdir(exist_ok=True)
+  pth.mkdir(parents=True, exist_ok=True)
   file = "bitext_customer_support.parquet"
   df.to_parquet(pth/file)
   

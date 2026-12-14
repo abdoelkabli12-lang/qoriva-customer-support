@@ -1,4 +1,4 @@
-from load_dataset import load_customer_support_dataset
+from src.data.load_dataset import load_customer_support_dataset
 import pandas as pd
 
 

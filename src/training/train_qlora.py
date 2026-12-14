@@ -65,9 +65,9 @@ def configure_trainer(model, train_dataset, tokenizer, eval_dataset):
             num_train_epochs=10,
             learning_rate=2e-5,
             packing=True,
-            fp16=True,
+            fp16=torch.cuda.is_available(),
             eval_strategy="epoch",
-            output_dir="outputs/qlora",
+            output_dir="models/qlora",
             logging_steps=10
         ),
         train_dataset=train_dataset,
@@ -99,6 +99,8 @@ def main():
     )
 
     trainer.train()
+    trainer.save_model("models/qlora")
+    tokenizer.save_pretrained("models/qlora")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,8 @@ from src.data.split_data import split_data
 from peft import LoraConfig, get_peft_model
 from trl import SFTTrainer, SFTConfig
 from datasets import Dataset
+from pathlib import Path
+import torch
 
 
 
@@ -35,8 +37,8 @@ def configure_trainer(model, train_dataset, tokenizer, eval_dataset):
       num_train_epochs=10,
       learning_rate=2e-5,
       packing=True,
-      fp16=True,
-      output_dir="outputs/lora",
+      fp16=torch.cuda.is_available(),
+      output_dir="models/lora",
       logging_steps=10,
       eval_strategy="epoch"
     ),
@@ -59,3 +61,5 @@ if __name__ == "__main__":
     val_dataset = prepare_dataset(val_df)
     trainer = configure_trainer(model, train_dataset, tokenizer, val_dataset)
     trainer.train()
+    trainer.save_model("models/lora")
+    tokenizer.save_pretrained("models/lora")

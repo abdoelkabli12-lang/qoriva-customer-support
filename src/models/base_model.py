@@ -4,7 +4,8 @@ from src.data.formatting import format_conversation, apply_chat_template_to_conv
 import torch
 
 def load_model():
-  model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-1.5B-Instruct", device_map="auto", use_kernels=False, dtype=torch.float16)
+  dtype = torch.float16 if torch.cuda.is_available() else torch.float32
+  model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-1.5B-Instruct", device_map="auto", torch_dtype=dtype)
   return model
 
 
