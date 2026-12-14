@@ -1,0 +1,27 @@
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    command: ["Qwen/Qwen2.5-1.5B-Instruct", "--served-model-name", "qoriva-support", "--enable-lora", "--lora-modules", "qoriva-lora=/models/lora", "--max-model-len", "2048", "--gpu-memory-utilization", "0.80"]
+    volumes:
+      - ./models:/models:ro
+      - hf-cache:/root/.cache/huggingface
+    ports: ["8000:8000"]
+    gpus: all
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+  streamlit:
+    build: .
+    environment:
+      VLLM_BASE_URL: http://vllm:8000/v1
+      VLLM_MODEL: qoriva-lora
+      VLLM_TIMEOUT_SECONDS: "120"
+    ports: ["8501:8501"]
+    depends_on:
+      vllm:
+        condition: service_healthy
+volumes:
+  hf-cache:
